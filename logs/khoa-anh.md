@@ -23,3 +23,8 @@
 ## Entry 4 - Rapid UI & MVP (Lab 6)
 - Added mini design system in `client/src/styles/tokens.css` and extracted `TaskColumn` in `client/src/components/generated/TaskColumn.tsx` wired to `api.ts` (no server changes).
 - Responsive + accessibility audit: added `:focus-visible` outlines, high-contrast button/badge tokens, `aria-label` on columns/badges, and `@media (max-width: 720px)` single-column mobile layout.
+
+## Entry 5 - Secure AI Code (Lab 7)
+- Audited the repo and documented findings + triage in `docs/security-report.md`.
+- Fixed 3 real issues at root cause with tests in `server/tests/security.test.ts`: CORS origin allowlist, `X-Powered-By` removal + security headers, and `zod` query validation + `16kb` JSON body limit.
+- Added `npm audit --workspaces --audit-level=high` and the Semgrep `security` job to `.github/workflows/ci.yml`, plus security rules in `CLAUDE.md`.
