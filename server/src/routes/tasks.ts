@@ -1,6 +1,6 @@
 import { Router, Response } from "express";
 import { prisma } from "../db.js";
-import { taskSchema } from "../validation.js";
+import { taskQuerySchema, taskSchema } from "../validation.js";
 
 export const tasksRouter = Router();
 
@@ -11,8 +11,9 @@ function parseId(raw: string): number | null {
 const bad = (res: Response, msg: string) => res.status(400).json({ error: msg });
 
 tasksRouter.get("/", async (req, res) => {
-  const assignee = typeof req.query.assignee === "string" && req.query.assignee ? req.query.assignee : undefined;
-  const q = typeof req.query.q === "string" && req.query.q.trim() ? req.query.q.trim() : undefined;
+  const parsed = taskQuerySchema.safeParse(req.query);
+  if (!parsed.success) return bad(res, parsed.error.issues[0].message);
+  const { assignee, q } = parsed.data;
   res.json(
     await prisma.task.findMany({
       where: {
