@@ -9,6 +9,7 @@
 
 | Source | Finding | File:line | Real issue? | Severity | Decision |
 |---|---|---|---|---|---|
+| Semgrep | `github-actions-mutable-action-tag`: `actions/checkout@v4` & `actions/setup-node@v4` use mutable tags | `.github/workflows/ci.yml:11,12,29` | Yes | Medium | **Fixed now** (pinned both actions to full 40-char commit SHAs) |
 | npm audit | `zod <4.6.6` memory exhaustion on oversized constrained collections (GHSA-mrhx-c7xc-m3w5); `tinypool <=2.1.1` RCE in `vitest` devDependency | `package-lock.json` | Yes (`zod` mitigated by 16 KB body limit; `tinypool` is dev-only) | High / Critical | **Later** (major-version upgrades tracked; `npm audit` runs non-blocking in CI) |
 | AI Review | Wildcard CORS (`cors()` with no origin allowlist) allows any third-party site to query `/api/tasks` | `server/src/app.ts:7` | Yes | Medium | **Fixed now** (allowlist via `CORS_ORIGIN`, default `http://localhost:5173`) |
 | AI Review | Express `X-Powered-By` enabled & missing `X-Content-Type-Options` / `X-Frame-Options` headers | `server/src/app.ts:6` | Yes | Low | **Fixed now** (`app.disable("x-powered-by")` + security headers middleware) |
